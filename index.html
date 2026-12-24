@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Luftlage</title>
+  <meta name="theme-color" content="#163e68">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Luftlage">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map"></div>
+  <canvas id="overlay"></canvas>
+
+  <header id="top">
+    <form id="search" autocomplete="off">
+      <input id="q" type="search" placeholder="Flug, Kennzeichen, Flughafen" enterkeyhint="search">
+    </form>
+    <button id="btnFilter" class="round" title="Filter" aria-label="Filter"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 5h18l-7 8.5V20l-4-2v-4.5z"/></svg></button>
+    <button id="btnSpecial" class="round" title="Besonderes und Notfälle" aria-label="Besonderes und Notfälle">★</button>
+    <button id="btnSettings" class="round" title="Einstellungen" aria-label="Einstellungen">⚙</button>
+  </header>
+
+  <div id="status"></div>
+
+  <div id="fabs">
+    <button id="btnLocate" class="round" title="Mein Standort" aria-label="Mein Standort">◎</button>
+  </div>
+
+  <section id="card" hidden>
+    <div class="grip"></div>
+    <button class="close" aria-label="Schließen">✕</button>
+    <div id="cardBody"></div>
+  </section>
+
+  <section id="filters" hidden>
+    <button class="close" aria-label="Schließen">✕</button>
+    <div id="filterBody"></div>
+  </section>
+
+  <section id="special" hidden>
+    <button class="close" aria-label="Schließen">✕</button>
+    <div id="specialBody"></div>
+  </section>
+
+  <section id="settings" hidden>
+    <button class="close" aria-label="Schließen">✕</button>
+    <h2>Einstellungen</h2>
+    <label class="row">Sprache
+      <select id="optLang">
+        <option value="auto">Automatisch</option>
+        <option value="de">Deutsch</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+    <label class="row">Karte
+      <select id="optStyle">
+        <option value="auto">Automatisch (hell/dunkel wie das Gerät)</option>
+        <option value="liberty">Standard</option>
+        <option value="positron">Hell</option>
+        <option value="dark">Dunkel</option>
+        <option value="fiord">Nachtblau</option>
+        <option value="sat">Satellit</option>
+      </select>
+    </label>
+    <label class="row">Höhe
+      <select id="optAlt">
+        <option value="both">Fuß und Meter</option>
+        <option value="m">Meter</option>
+        <option value="ft">Fuß</option>
+      </select>
+    </label>
+    <label class="row">Geschwindigkeit
+      <select id="optSpeed">
+        <option value="km/h">km/h</option>
+        <option value="mph">mph (Meilen pro Stunde)</option>
+        <option value="kt">kt (Knoten)</option>
+      </select>
+    </label>
+    <label class="row">Entfernung
+      <select id="optDist">
+        <option value="km">Kilometer</option>
+        <option value="mi">Meilen</option>
+        <option value="NM">Seemeilen</option>
+      </select>
+    </label>
+    <label class="row">Beschriftung der Flugzeuge
+      <select id="optLabels">
+        <option value="logo">Airline-Logo (sonst Rufzeichen)</option>
+        <option value="callsign">Rufzeichen</option>
+        <option value="off">Aus</option>
+      </select>
+    </label>
+    <label class="row check"><input type="checkbox" id="optAirports"> Flughäfen auf der Karte</label>
+    <label class="row check"><input type="checkbox" id="optRadar"> Regenradar</label>
+    <label class="row check"><input type="checkbox" id="optGround"> Flugzeuge am Boden zeigen</label>
+    <label class="row">Eigener FlyItalyADSB-Schlüssel (freiwillig)
+      <input id="optKey" type="password" autocomplete="off" placeholder="Schlüssel einfügen">
+    </label>
+    <button class="action" id="optKeySave">Schlüssel speichern und prüfen</button>
+    <p class="small" id="optKeyState"></p>
+    <p class="small">Der Schlüssel bleibt nur in diesem Browser gespeichert und wird nur über die Luftlage-Zwischenstation an FlyItalyADSB geschickt. Kostenlos erhältlich auf flyitalyadsb.com.</p>
+    <details>
+      <summary>Erweitert</summary>
+      <label class="row">Zwischenstation
+        <input id="optProxy" type="url" placeholder="https://….workers.dev">
+      </label>
+    </details>
+    <p class="install" id="installHint"></p>
+    <p class="small">Daten: adsb.lol, adsb.fi (ODbL), adsbdb, VRS, hexdb, OpenSky, Planespotters. Karte © OpenFreeMap, © OpenStreetMap-Mitwirkende.</p>
+    <p class="small" id="version"></p>
+  </section>
+
+  <script src="vendor/maplibre-gl.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
